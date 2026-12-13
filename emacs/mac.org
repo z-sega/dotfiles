@@ -1,11 +1,13 @@
 * Homebrew
+** Info
 #+BEGIN_SRC emacs-lisp
 
-  (add-to-list 'Info-additional-directory-list "/opt/homebrew/share/info")
+  ;; Added this using the customize system instead
+  ;; (add-to-list 'Info-additional-directory-list "/opt/homebrew/share/info")
 
 #+END_SRC
-* Core Keybindings
 
+* Core Keybindings
 #+BEGIN_SRC emacs-lisp
 
 (setq mac-option-key-is-meta nil

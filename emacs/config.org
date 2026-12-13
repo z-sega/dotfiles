@@ -548,11 +548,8 @@ Star-eyes! 🤩
 
   (use-package modus-themes
     :ensure t)
-  
-  (use-package ef-themes
-    :ensure t)
 
-  (use-package doom-themes
+  (use-package ef-themes
     :ensure t)
 
   (use-package circadian
@@ -560,10 +557,8 @@ Star-eyes! 🤩
     :config
     (setq calendar-latitude 44.162758)
     (setq calendar-longitude -77.383232)
-    ;(setq circadian-themes '((:sunrise . doom-moonlight)
-    ;                         (:sunset  . doom-monokai-pro)))
-    (setq circadian-themes '((:sunrise . modus-operandi-tinted)
-  			   (:sunset  . modus-vivendi-tinted)))
+    (setq circadian-themes '((:sunrise . modus-operandi)
+  			   (:sunset  . modus-vivendi)))
     (circadian-setup))
 
 #+END_SRC
@@ -605,7 +600,7 @@ Ensure =brew install gnu-sed=
 #+BEGIN_SRC emacs-lisp
 
   (use-package envrc
-    :hook (after-init . envrc-global-mode))
+  :hook (after-init . envrc-global-mode))
 
 #+END_SRC
 
@@ -934,16 +929,14 @@ Ensure =brew install gnu-sed=
   (add-hook 'scheme-mode-hook #'rainbow-delimiters-mode)
 
   (use-package geiser
-    :ensure (geiser 
-     	   :fetcher codeberg 
-     	   :repo "geiser/geiser" 
-     	   :files ("elisp/*.el" "doc/dir" "doc/geiser.texi")))
+    :ensure (geiser :fetcher codeberg 
+  		  :repo "geiser/geiser" 
+  		  :files ("elisp/*.el" "doc/dir" "doc/geiser.texi")))
 
   (use-package geiser-guile
-    :ensure (geiser-guile
-    	   :fetcher codeberg
-    	   :repo "geiser/guile"
-    	   :files (:defaults ("src" "src/*")))
+    :ensure (geiser-guile :fetcher codeberg
+  			:repo "geiser/guile"
+  			:files (:defaults ("src" "src/*")))
     :after geiser)
 
   (setenv "GUILE_LOAD_PATH" "/opt/homebrew/share/guile/site/3.0")

@@ -78,6 +78,7 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
+ '(Info-additional-directory-list '("/opt/homebrew/share/info"))
  '(apheleia-formatters-respect-indent-level nil)
  '(apheleia-global-mode t)
  '(auth-source-save-behavior nil)
@@ -104,6 +105,9 @@
    '("~/RoamNotes/20250826002230-bills.org"
      "/Users/ayo/RoamNotes/20250918212615-medical.org"
      "/Users/ayo/RoamNotes/20250826085956-important.org"))
+ '(org-remark-info-mode t)
+ '(remote-file-name-inhibit-auto-save t)
+ '(remote-file-name-inhibit-locks t)
  '(safe-local-variable-values
    '((eval put 'mailer-merge-common-variables 'racket-indent-function
 	   #'begin)
