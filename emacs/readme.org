@@ -1,0 +1,23 @@
+* Overview
+This Emacs configuration is modular. Most configurations and
+associated packages are written in appropriately named
+=modules/init-*.el= files for =init.el= to load and =(require *)=.
+
+* Packages
+Emacs itself and every package are installed by Nix through
+home-manager's =programs.emacs= (see
+=../nix/modules/home/packages/emacs.nix=). Versions are pinned by
+=../flake.lock=, the same way =guix/channels.scm= pins them on the
+T14s. There is no package.el, elpaca or straight bootstrap.
+
+To add a package:
+1. Add it to the list in =../nix/modules/home/packages/emacs.nix=.
+2. Add a =(use-package ...)= block to the right =modules/init-*.el=.
+3. Run =darwin-rebuild switch --flake ~/dotfiles#macpro-m3=.
+
+* Files
+The files are linked into =~/.config/emacs/= by
+=../nix/modules/home/services/dotfiles.nix=. Everything except
+=custom.el= is a read-only copy in the Nix store, so edits in the
+repo need a rebuild to take effect. =custom.el= links straight to the
+checkout so Customize can still save to it.
