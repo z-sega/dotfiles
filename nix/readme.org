@@ -1,0 +1,48 @@
+* Overview
+The macpro-m3 (MacBook Pro M3) is managed with Nix, the same way the
+T14s is managed with Guix:
+
+| Guix (T14s)                                   | Nix (macpro-m3)                          |
+|-----------------------------------------------+------------------------------------------|
+| =guix/channels.scm=                           | =flake.nix= + =flake.lock=               |
+| =guix/system.scm=                             | =nix/darwin.nix= (nix-darwin)            |
+| =guix/home.scm=                               | =nix/home.nix= (home-manager)            |
+| =guix/modules/home/packages/dev.scm=          | =nix/modules/home/packages/dev.nix=      |
+| =%emacs-packages= in =dev.scm=                | =nix/modules/home/packages/emacs.nix=    |
+| =guix/modules/home/services/dotfiles.scm=     | =nix/modules/home/services/dotfiles.nix= |
+
+Emacs and all its packages come from nixpkgs through home-manager's
+=programs.emacs=, pinned by =flake.lock=. Nothing is downloaded by
+Emacs at startup (no elpaca, straight or package.el).
+
+* First install
+1. Install Nix (the official installer, or the Determinate one; with
+   Determinate, set =nix.enable = false= in =nix/darwin.nix=).
+2. Clone this repo to =~/dotfiles= and check out =macpro-m3=. The path
+   is set as =dotfilesRoot= in =flake.nix=.
+3. Move the old Emacs config out of the way, because Emacs prefers
+   =~/.emacs.d= (and =~/.emacs=) over =~/.config/emacs=:
+   #+BEGIN_SRC sh
+     mv ~/.emacs.d ~/.emacs.d.elpaca-backup
+   #+END_SRC
+4. Build and switch:
+   #+BEGIN_SRC sh
+     sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake ~/dotfiles#macpro-m3
+   #+END_SRC
+5. If Emacs was installed with Homebrew, =brew uninstall= it so the
+   Nix one is the one on PATH and in =~/Applications/Home Manager Apps=.
+
+* Day to day
+#+BEGIN_SRC sh
+  # apply changes to the config or package lists
+  sudo darwin-rebuild switch --flake ~/dotfiles#macpro-m3
+
+  # move every pin forward (like guix pull + updating channels.scm)
+  nix flake update --flake ~/dotfiles
+
+  # move only nixpkgs (Emacs packages) forward
+  nix flake update nixpkgs --flake ~/dotfiles
+
+  # roll back
+  sudo darwin-rebuild --rollback
+#+END_SRC
